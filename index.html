@@ -208,7 +208,7 @@ body { margin: 0; }
   function newTeam(n) { return { name: 'Team ' + n, idea: '', pitch: '', img: '' }; }
   function defaults() {
     var teams = [];
-    for (var i = 1; i <= 6; i++) teams.push(newTeam(i));
+    for (var i = 1; i <= 5; i++) teams.push(newTeam(i));
     return { teams: teams, votes: {} }; // votes["investor>target"] = Bausteine
   }
   function loadSaved() {
