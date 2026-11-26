@@ -158,6 +158,42 @@ body { margin: 0; }
 .hdl-msg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 3px solid var(--hdl-ink); border-radius: 16px; background: var(--hdl-cream); margin-bottom: 14px; font-weight: 700; }
 .hdl-msg img { width: 56px; flex: none; }
 
+
+.hdl-tab-4[aria-selected="true"] { background: var(--hdl-purple); color: var(--hdl-ink); }
+.hdl-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.hdl-chip { background: var(--hdl-tl); border: 3px solid var(--hdl-ink); border-radius: 999px; padding: 6px 16px; box-shadow: 0 3px 0 var(--hdl-tc); }
+.hdl-chip span { font-size: .75rem; opacity: .7; margin-left: 4px; }
+.hdl-chip[aria-pressed="true"] { background: var(--hdl-tc); box-shadow: 0 3px 0 var(--hdl-ink); }
+.hdl-ev-head { display: flex; align-items: center; gap: 14px; border: 3px solid var(--hdl-ink); border-radius: 18px; padding: 10px 14px; margin-bottom: 14px; }
+.hdl-ev-total { margin-left: auto; font-size: 1.1rem; }
+.hdl-ev-total b { font-size: 1.6rem; }
+.hdl-ev-table { table-layout: fixed; min-width: 900px; }
+.hdl-ev-first { width: 190px; min-width: 190px; max-width: 190px; }
+.hdl-ev-group { text-align: left; font-weight: 700; color: var(--hdl-ink); border-bottom: 3px solid var(--hdl-ink); }
+.hdl-ev-group span { float: right; }
+.hdl-ev-cell { padding: 4px; }
+.hdl-ev-btn { width: 100%; height: 100%; min-height: 72px; background: #f6f8fb; border: 2px solid #d4dae2; border-radius: 12px; padding: 6px; font-size: .8rem; font-weight: 400; line-height: 1.25; }
+.hdl-ev-btn:hover { background: var(--hdl-cream); border-color: var(--hdl-ink); }
+.hdl-ev-on, .hdl-ev-on:hover { background: var(--hdl-green); color: #fff; border-color: var(--hdl-ink); border-bottom-width: 4px; font-weight: 700; }
+.hdl-print { display: none; }
+@media print {
+  body { background: #fff; }
+  .hdl-root { background: none; padding: 0; min-height: 0; }
+  .hdl-wrap { display: none; }
+  .hdl-print { display: block; color: #000; font-size: 11pt; }
+  .hdl-pr-page { page-break-after: always; break-inside: avoid; }
+  .hdl-pr-page:last-child { page-break-after: auto; }
+  .hdl-pr-title { font-size: 18pt; margin: 0 0 4px; }
+  .hdl-pr-team { font-size: 13pt; margin-bottom: 10px; }
+  .hdl-pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .hdl-pr-table th, .hdl-pr-table td { border: 1px solid #555; padding: 3px 6px; text-align: left; }
+  .hdl-pr-table th { background: #232830; color: #fff; }
+  .hdl-pr-group td { font-weight: bold; }
+  .hdl-pr-note { text-align: center !important; font-weight: bold; width: 50px; }
+  .hdl-pr-total { margin-top: 10px; font-size: 13pt; }
+  .hdl-pr-notes { margin-top: 8px; white-space: pre-wrap; }
+  .hdl-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 @media (max-width: 760px) {
   .hdl-root { padding: 10px; }
   .hdl-banner { height: 230px; }
@@ -202,18 +238,50 @@ body { margin: 0; }
   var saved = loadSaved();
   var state = saved || defaults();
   var view = 'setup';
+
+  var CRIT = [
+    { g: '1. Bootsmodell', c: '#1cb0f6', items: [
+      ['Skizze & Planung', ['sehr detailliert, perspektivisch klar, durchdachte Planung', 'gut ausgearbeitet', 'verständliche Grundskizze', 'ungenau, lückenhaft', 'kaum oder keine Skizze']],
+      ['Materialwahl', ['sehr geeignet, funktional & kreativ', 'gut geeignet', 'ausreichend zweckmäßig', 'teilweise unpassend', 'ungeeignet oder fehlend']],
+      ['Funktionalität & Stabilität', ['vollständig stabil, schwimmfähig, technisch durchdacht', 'stabil, funktionsfähig', 'überwiegend stabil', 'teilweise instabil', 'instabil / funktionslos']],
+      ['Design & Gestaltung', ['sehr kreativ, ästhetisch, überzeugend', 'ansprechend', 'durchschnittlich', 'wenig kreativ', 'lieblos / unvollständig']]] },
+    { g: '2. Werbekampagne', c: '#ff9600', items: [
+      ['Zielgruppe', ['klar definiert, logisch begründet', 'gut definiert', 'erkennbar', 'unklar', 'nicht vorhanden']],
+      ['Name & Logo', ['sehr kreativ, professionell', 'stimmig', 'verständlich', 'einfach gehalten', 'unpassend / fehlt']],
+      ['Kriterien des Modells', ['präzise & überzeugend', 'gut', 'teilweise klar', 'wenig aussagekräftig', 'unklar / fehlt']],
+      ['Werbeslogan', ['originell, merkfähig', 'gut', 'in Ordnung', 'einfach', 'unpassend / fehlt']]] },
+    { g: '3. Catering', c: '#58cc02', items: [
+      ['Speisenauswahl', ['sehr passend, originell', 'passend', 'ausreichend', 'einfach', 'unpassend / fehlt']],
+      ['Präsentation der Speisen', ['sehr ansprechend, professionell', 'gut serviert', 'in Ordnung', 'wenig ansprechend', 'unappetitlich / fehlt']],
+      ['Speisekarte', ['kreativ, klar strukturiert', 'gut gestaltet', 'verständlich', 'unübersichtlich', 'fehlt']],
+      ['Budgeteinhaltung (15 €)', ['vollständig eingehalten', 'leicht überschritten', 'erkennbar kalkuliert', 'ungenau', 'nicht berücksichtigt']]] },
+    { g: '4. Berufsbild', c: '#ce82ff', items: [
+      ['Beruf recherchiert', ['sehr gründlich, vollständig', 'gut', 'ausreichend', 'lückenhaft', 'kaum Infos']],
+      ['Bedeutung für Start-Up', ['klar, logisch, überzeugend', 'gut', 'nachvollziehbar', 'knapp', 'fehlt']],
+      ['Stellenanzeige', ['realistisch, vollständig, professionell', 'gut aufgebaut', 'brauchbar', 'unvollständig', 'unbrauchbar']],
+      ['Übertrag auf Projekt', ['sehr konkret, realistisch', 'gut erklärt', 'teilweise konkret', 'wenig Bezug', 'ohne Bezug']]] },
+    { g: '5. Präsentation', c: '#ff4b4b', items: [
+      ['Struktur', ['klar, logisch, professionell', 'gut aufgebaut', 'verständlich', 'teilweise wirr', 'unstrukturiert']],
+      ['Visualisierung', ['sehr ansprechend & kreativ', 'gut', 'ausreichend', 'wenig ansprechend', 'fehlt']],
+      ['Auftreten', ['sicher, klar, gut vorbereitet', 'sicher', 'solide', 'unsicher', 'unvorbereitet']]] },
+    { g: '6. Teamarbeit', c: '#ffc800', items: [
+      ['Zusammenarbeit', ['sehr konstruktiv, alle beteiligt', 'gut kooperiert', 'überwiegend gut', 'teilweise Konflikte', 'mangelhaft']],
+      ['Einhaltung des Kanban-Plans', ['vollständig & eigenständig', 'gut eingehalten', 'teilweise eingehalten', 'unsystematisch', 'nicht genutzt']]] }
+  ];
+  var NOTES = ['Note 1', 'Note 2', 'Note 3', 'Note 4', 'Note 5/6'];
+  var evTeam = 0;
   var app = document.getElementById('hdl-app');
 
   function newTeam(n) { return { name: 'Team ' + n, idea: '', pitch: '', img: '' }; }
   function defaults() {
     var teams = [];
     for (var i = 1; i <= 5; i++) teams.push(newTeam(i));
-    return { teams: teams, votes: {} }; // votes["investor>target"] = Bausteine
+    return { teams: teams, votes: {}, grades: {}, notes: {} }; // votes["investor>target"] = Bausteine
   }
   function loadSaved() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
-      if (s && s.teams && s.votes) return s;
+      if (s && s.teams && s.votes) { s.grades = s.grades || {}; s.notes = s.notes || {}; return s; }
     } catch (e) {}
     return null;
   }
@@ -293,7 +361,7 @@ body { margin: 0; }
   }
 
   function render() {
-    var tabs = [['setup', '1 · Teams & Pitch', 'e02C'], ['vote', '2 · Investieren', 'e033'], ['result', '3 · Ergebnis', 'e01C']];
+    var tabs = [['setup', '1 · Teams & Pitch', 'e02C'], ['vote', '2 · Investieren', 'e033'], ['result', '3 · Ergebnis', 'e01C'], ['grade', '4 · Bewertung', 'e025']];
     var h = '<div class="hdl-wrap"><header class="hdl-header">' + banner() +
       '<div class="hdl-head-row"><div class="hdl-pill">Budget pro Team: ' + eur(UNITS_PER_TEAM * UNIT) + '</div>' +
       '<div class="hdl-colorline" aria-hidden="true">' +
@@ -303,7 +371,7 @@ body { margin: 0; }
       h += '<button class="hdl-tab hdl-tab-' + (k + 1) + '" role="tab" data-hdl-view="' + t[0] + '" aria-selected="' + (view === t[0]) + '">' +
         icon(t[2]) + t[1] + '</button>';
     });
-    h += '</nav><main>' + (view === 'setup' ? setupView() : view === 'vote' ? voteView() : resultView()) + '</main></div>';
+    h += '</nav><main>' + (view === 'setup' ? setupView() : view === 'vote' ? voteView() : view === 'grade' ? gradeView() : resultView()) + '</main></div>' + printArea();
     app.innerHTML = h;
   }
 
@@ -368,6 +436,83 @@ body { margin: 0; }
     return h;
   }
 
+
+  // Bewertungsraster
+  function gKey(t, g, i) { return t + '.' + g + '.' + i; }
+  function fmt(x) { return x == null ? '–' : x.toFixed(1).replace('.', ','); }
+  function groupAvg(t, g) {
+    var sum = 0, cnt = 0;
+    CRIT[g].items.forEach(function (_, i) { var v = state.grades[gKey(t, g, i)]; if (v) { sum += v; cnt++; } });
+    return cnt ? sum / cnt : null;
+  }
+  function totalAvg(t) {
+    var sum = 0, cnt = 0;
+    CRIT.forEach(function (_, g) { var a = groupAvg(t, g); if (a != null) { sum += a; cnt++; } });
+    return cnt ? sum / cnt : null;
+  }
+  function gradedCount(t) {
+    var c = 0;
+    CRIT.forEach(function (cg, g) { cg.items.forEach(function (_, i) { if (state.grades[gKey(t, g, i)]) c++; }); });
+    return c;
+  }
+  var CRIT_TOTAL = CRIT.reduce(function (s, c) { return s + c.items.length; }, 0);
+
+  function gradeView() {
+    if (evTeam >= state.teams.length) evTeam = 0;
+    var t = evTeam, tm = state.teams[t];
+    var h = '<section class="hdl-card"><h2 class="hdl-h2">Bewertung</h2>' +
+      '<p class="hdl-hint">Team wählen und pro Kriterium die passende Note anklicken. Nochmal klicken nimmt die Note zurück.</p><div class="hdl-chips">';
+    state.teams.forEach(function (x, i) {
+      h += '<button class="hdl-chip" data-hdl-evteam="' + i + '" aria-pressed="' + (i === t) + '" style="--hdl-tc:' + pal(i)[0] + ';--hdl-tl:' + LIGHT[i % LIGHT.length] + '">' +
+        esc(x.name) + ' <span>' + gradedCount(i) + '/' + CRIT_TOTAL + '</span></button>';
+    });
+    h += '</div><div class="hdl-ev-head" style="background:' + LIGHT[t % LIGHT.length] + '">' + avatar(t, 'hdl-avatar-sm') +
+      '<div><div class="hdl-td-team">' + esc(tm.name) + '</div><div class="hdl-td-idea">' + esc(tm.idea || '') + '</div></div>' +
+      '<div class="hdl-ev-total">Gesamt Ø <b>' + fmt(totalAvg(t)) + '</b></div></div>' +
+      '<div class="hdl-scroll"><table class="hdl-table hdl-ev-table"><thead><tr><th class="hdl-th hdl-th-left hdl-ev-first">Kriterium</th>';
+    NOTES.forEach(function (n) { h += '<th class="hdl-th hdl-ev-th">' + n + '</th>'; });
+    h += '</tr></thead><tbody>';
+    CRIT.forEach(function (cg, g) {
+      h += '<tr><td class="hdl-td hdl-ev-group" colspan="6" style="background:' + cg.c + '">' + esc(cg.g) +
+        '<span>Ø ' + fmt(groupAvg(t, g)) + '</span></td></tr>';
+      cg.items.forEach(function (it, i) {
+        var cur = state.grades[gKey(t, g, i)] || 0;
+        h += '<tr><td class="hdl-td hdl-td-left hdl-ev-first" style="box-shadow: inset 8px 0 0 ' + cg.c + '"><b>' + esc(it[0]) + '</b></td>';
+        for (var v = 1; v <= 5; v++) {
+          h += '<td class="hdl-td hdl-ev-cell"><button class="hdl-ev-btn' + (cur === v ? ' hdl-ev-on' : '') + '" data-hdl-grade="' + t + '|' + g + '|' + i + '|' + v +
+            '" aria-pressed="' + (cur === v) + '">' + esc(it[1][v - 1]) + '</button></td>';
+        }
+        h += '</tr>';
+      });
+    });
+    h += '</tbody></table></div>' +
+      '<div style="margin-top:16px"><label class="hdl-label" for="hdl-note">Anmerkungen zu ' + esc(tm.name) + '</label>' +
+      '<textarea id="hdl-note" class="hdl-textarea" data-hdl-note="' + t + '" placeholder="Rückmeldung für das Team …">' + esc(state.notes[t] || '') + '</textarea></div>' +
+      '<div class="hdl-row"><button class="hdl-btn hdl-btn-green" data-hdl-pdf="1">Als PDF speichern 📄</button></div>' +
+      '<p class="hdl-hint" style="margin-top:8px">Im Druckdialog „Als PDF speichern“ wählen. Das PDF enthält die Bewertung aller Teams, je Team eine Seite.</p></section>';
+    return h;
+  }
+
+  // Druckbare Berichte (nur beim Drucken/PDF sichtbar)
+  function printArea() {
+    var h = '<div class="hdl-print">';
+    state.teams.forEach(function (tm, t) {
+      h += '<section class="hdl-pr-page"><h1 class="hdl-pr-title">Bewertung – ' + esc(CONFIG.title) + '</h1>' +
+        '<div class="hdl-pr-team"><b>' + esc(tm.name) + '</b>' + (tm.idea ? ' · ' + esc(tm.idea) : '') + '</div>' +
+        '<table class="hdl-pr-table"><thead><tr><th>Kriterium</th><th>Note</th><th>Beschreibung</th></tr></thead><tbody>';
+      CRIT.forEach(function (cg, g) {
+        h += '<tr class="hdl-pr-group" style="background:' + cg.c + '"><td colspan="2">' + esc(cg.g) + '</td><td>Ø ' + fmt(groupAvg(t, g)) + '</td></tr>';
+        cg.items.forEach(function (it, i) {
+          var v = state.grades[gKey(t, g, i)];
+          h += '<tr><td>' + esc(it[0]) + '</td><td class="hdl-pr-note">' + (v ? NOTES[v - 1].replace('Note ', '') : '–') + '</td><td>' + (v ? esc(it[1][v - 1]) : '') + '</td></tr>';
+        });
+      });
+      h += '</tbody></table><div class="hdl-pr-total">Gesamtdurchschnitt: <b>' + fmt(totalAvg(t)) + '</b></div>' +
+        (state.notes[t] ? '<div class="hdl-pr-notes"><b>Anmerkungen</b><p>' + esc(state.notes[t]) + '</p></div>' : '') + '</section>';
+    });
+    return h + '</div>';
+  }
+
   function resultView() {
     var n = state.teams.length;
     if (n < 2) return msg('Bitte zuerst Teams anlegen.');
@@ -420,6 +565,18 @@ body { margin: 0; }
     var el = e.target.closest('button');
     if (!el) return;
     var d = el.dataset;
+    if (d.hdlGrade) {
+      var gp = d.hdlGrade.split('|'), gk = gKey(gp[0], gp[1], gp[2]);
+      if (state.grades[gk] === +gp[3]) delete state.grades[gk]; else state.grades[gk] = +gp[3];
+      save();
+      var y = window.scrollY, sc2 = document.querySelector('.hdl-scroll'), sl2 = sc2 ? sc2.scrollLeft : 0;
+      render();
+      sc2 = document.querySelector('.hdl-scroll'); if (sc2) sc2.scrollLeft = sl2;
+      window.scrollTo(0, y);
+      return;
+    }
+    if (d.hdlEvteam !== undefined) { evTeam = +d.hdlEvteam; render(); return; }
+    if (d.hdlPdf) { render(); window.print(); return; }
     if (d.hdlView) { view = d.hdlView; render(); window.scrollTo(0, 0); }
     else if (d.hdlAdd) {
       state.teams.push(newTeam(state.teams.length + 1)); save(); render();
@@ -459,6 +616,7 @@ body { margin: 0; }
     var d = e.target.dataset;
     if (d.hdlName !== undefined) state.teams[+d.hdlName].name = e.target.value;
     else if (d.hdlIdea !== undefined) state.teams[+d.hdlIdea].idea = e.target.value;
+    else if (d.hdlNote !== undefined) state.notes[+d.hdlNote] = e.target.value;
     else if (d.hdlPitch !== undefined) state.teams[+d.hdlPitch].pitch = e.target.value;
     else if (d.hdlPath !== undefined) {
       var v = e.target.value.trim();
