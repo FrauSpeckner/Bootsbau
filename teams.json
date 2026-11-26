@@ -1,0 +1,10 @@
+{
+  "teams": [
+    { "name": "Team 1", "idea": "", "pitch": "", "img": "" },
+    { "name": "Team 2", "idea": "", "pitch": "", "img": "" },
+    { "name": "Team 3", "idea": "", "pitch": "", "img": "" },
+    { "name": "Team 4", "idea": "", "pitch": "", "img": "" },
+    { "name": "Team 5", "idea": "", "pitch": "", "img": "" },
+    { "name": "Team 6", "idea": "", "pitch": "", "img": "" }
+  ]
+}

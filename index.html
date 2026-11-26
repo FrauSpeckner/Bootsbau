@@ -4,94 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Die Höhle der Boote</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Alle Klassen tragen das Präfix "hdl-" und sind unter .hdl-root gekapselt. */
+@font-face { font-family: "HdlLesenRound"; src: url("fonts/ByDSLesen-Lesenround.woff2") format("woff2"); font-display: swap; }
 body { margin: 0; }
 .hdl-root, .hdl-root *, .hdl-root *::before, .hdl-root *::after { box-sizing: border-box; }
 .hdl-root {
-  --hdl-ink: #232830; --hdl-muted: #5b6573; --hdl-sky: #d6ecfa; --hdl-cream: #fff1c4;
-  --hdl-green: #58cc02; --hdl-green-d: #46a302;
-  --hdl-blue: #1cb0f6; --hdl-blue-d: #1490c8;
-  --hdl-yellow: #ffc800; --hdl-yellow-d: #d9a900;
-  --hdl-red: #ff4b4b; --hdl-red-d: #d33a3a;
-  --hdl-purple: #ce82ff; --hdl-purple-d: #a568cc;
-  --hdl-orange: #ff9600; --hdl-orange-d: #cc7800;
+  --hdl-ink: #232830; --hdl-muted: #556070; --hdl-sky: #d6ecfa; --hdl-cream: #fff1c4;
+  --hdl-green: #58cc02; --hdl-green-d: #3f8f01;
+  --hdl-blue: #1cb0f6; --hdl-blue-d: #0f7db3;
+  --hdl-yellow: #ffc800; --hdl-red: #ff4b4b; --hdl-red-d: #c93030;
+  --hdl-purple: #ce82ff; --hdl-orange: #ff9600;
   --hdl-shadow: 4px 4px 0 #b9bec6;
   min-height: 100vh; padding: 20px; color: var(--hdl-ink);
   background-color: var(--hdl-sky);
-  background-image: radial-gradient(#ffffff88 2px, transparent 2px); background-size: 28px 28px;
-  font-family: "Comfortaa", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-weight: 500; font-size: 16px; line-height: 1.45;
+  background-image: radial-gradient(#ffffff99 2px, transparent 2px); background-size: 28px 28px;
+  font-family: "HdlLesenRound", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px; line-height: 1.45;
 }
 .hdl-root button, .hdl-root input, .hdl-root textarea { font: inherit; color: inherit; }
 .hdl-root button { cursor: pointer; font-weight: 700; }
-.hdl-root :focus-visible { outline: 3px solid var(--hdl-purple-d); outline-offset: 2px; }
+.hdl-root img { display: block; }
+.hdl-root :focus-visible { outline: 3px solid #7a35c9; outline-offset: 2px; }
 .hdl-wrap { max-width: 1200px; margin: 0 auto; }
 
-/* Bildplatzhalter */
-.hdl-img-slot {
-  display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
-  background: #fff; border: 3px dashed #8a94a3; color: var(--hdl-muted);
-  font-size: .78rem; font-weight: 700; border-radius: 18px; padding: 6px;
-}
-.hdl-img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hdl-img-slot-filled { border: 3px solid var(--hdl-ink); padding: 0; background: #fff; }
-.hdl-img-slot-filled img.hdl-contain { object-fit: contain; }
-
-/* Kopfbereich */
+/* Banner */
 .hdl-header { background: #fff; border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); overflow: hidden; }
-.hdl-banner { width: 100%; height: 150px; border-radius: 0; border-width: 0 0 3px 0; }
-.hdl-head-row { display: flex; align-items: center; gap: 18px; padding: 16px 22px; flex-wrap: wrap; background: var(--hdl-cream); }
-.hdl-logo { width: 104px; height: 104px; flex: none; border: 0; background: none; padding: 0; }
-.hdl-logo img { object-fit: contain; }
-.hdl-logo.hdl-img-slot:not(.hdl-img-slot-filled) { border: 3px dashed #8a94a3; background: #fff; }
-.hdl-head-text { flex: 1 1 260px; min-width: 0; }
-.hdl-title { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1.15; }
-.hdl-sub { margin: 4px 0 0; color: var(--hdl-muted); }
-.hdl-colorline { display: flex; gap: 8px; margin-top: 10px; }
+.hdl-banner { position: relative; height: 250px; background: linear-gradient(#a9dcf7, #e6f5fd); border-bottom: 3px solid var(--hdl-ink); overflow: hidden; }
+.hdl-banner-text { position: absolute; left: 28px; top: 28px; max-width: 52%; z-index: 3; }
+.hdl-title { margin: 0; font-size: clamp(1.7rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.1; }
+.hdl-sub { margin: 8px 0 0; color: var(--hdl-muted); font-size: 1.05rem; }
+.hdl-water { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background: #6ccaf8; border-top: 3px solid var(--hdl-ink); z-index: 1; }
+.hdl-waves { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: url("bilder/e049.png") repeat-x 0 6px / 64px 64px; opacity: .9; z-index: 2; }
+.hdl-b-item { position: absolute; z-index: 2; }
+.hdl-b-boat { left: 48%; bottom: 44px; width: 104px; animation: hdl-bob 3.2s ease-in-out infinite; }
+.hdl-b-duck { left: 40%; bottom: 14px; width: 56px; animation: hdl-bob 2.6s ease-in-out infinite reverse; }
+.hdl-b-fish { left: 30%; bottom: 8px; width: 54px; }
+.hdl-b-seahorse { left: 60%; bottom: 8px; width: 56px; }
+.hdl-b-horst { right: 3%; bottom: 8px; width: 210px; z-index: 3; }
+.hdl-bubble { position: absolute; right: 22%; top: 24px; z-index: 3; background: #fff; border: 3px solid var(--hdl-ink); border-radius: 22px; padding: 10px 16px; font-weight: 700; box-shadow: 3px 3px 0 #b9bec6; max-width: 200px; }
+.hdl-bubble::after { content: ""; position: absolute; right: -16px; bottom: 12px; border: 8px solid transparent; border-left: 14px solid var(--hdl-ink); }
+@keyframes hdl-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .hdl-b-item { animation: none !important; } }
+
+.hdl-head-row { display: flex; align-items: center; gap: 14px; padding: 12px 22px; flex-wrap: wrap; background: var(--hdl-cream); }
+.hdl-pill { background: var(--hdl-yellow); border: 3px solid var(--hdl-ink); border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+.hdl-colorline { display: flex; gap: 8px; margin-left: auto; }
 .hdl-dot { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--hdl-ink); }
-.hdl-pill { background: var(--hdl-yellow); border: 3px solid var(--hdl-ink); box-shadow: 3px 3px 0 #b9bec6; border-radius: 999px; padding: 8px 16px; font-weight: 700; }
 
 /* Navigation */
 .hdl-tabs { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
 .hdl-tab {
-  flex: 1 1 180px; background: #fff; border: 3px solid var(--hdl-ink); border-radius: 999px; padding: 12px 16px;
-  box-shadow: 0 4px 0 var(--hdl-ink); transition: transform .08s, box-shadow .08s;
+  flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; border: 3px solid var(--hdl-ink); border-radius: 999px; padding: 8px 16px;
+  box-shadow: 0 4px 0 var(--hdl-ink); transition: transform .08s, box-shadow .08s; font-size: 1rem;
 }
+.hdl-tab img { width: 32px; height: 32px; }
 .hdl-tab:hover { transform: translateY(-1px); }
 .hdl-tab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hdl-ink); }
 .hdl-tab[aria-selected="true"] { background: var(--hdl-green); color: #fff; }
 .hdl-tab-1[aria-selected="true"] { background: var(--hdl-blue); }
-.hdl-tab-3[aria-selected="true"] { background: var(--hdl-orange); }
+.hdl-tab-3[aria-selected="true"] { background: var(--hdl-orange); color: var(--hdl-ink); }
+.hdl-tab-2[aria-selected="true"] { color: var(--hdl-ink); }
 
 .hdl-card { background: #fff; border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); padding: 22px; margin-bottom: 18px; }
-.hdl-h2 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 700; }
+.hdl-h2 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 700; }
 .hdl-hint { margin: 0 0 16px; color: var(--hdl-muted); }
+.hdl-note { background: var(--hdl-cream); border: 3px solid var(--hdl-ink); border-radius: 16px; padding: 10px 14px; margin: 0 0 16px; font-size: .92rem; }
+.hdl-note code { background: #fff; border-radius: 6px; padding: 1px 6px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; }
 
-/* Buttons und Felder (3D-Stil) */
+/* Buttons und Felder */
 .hdl-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
 .hdl-btn {
-  border: 2px solid var(--hdl-ink); border-bottom-width: 5px; border-radius: 16px; padding: 10px 20px;
-  background: #fff; color: var(--hdl-ink); text-transform: uppercase; letter-spacing: .03em; font-size: .85rem;
+  display: inline-block; border: 2px solid var(--hdl-ink); border-bottom-width: 5px; border-radius: 16px; padding: 10px 20px;
+  background: #fff; color: var(--hdl-ink); text-transform: uppercase; letter-spacing: .03em; font-size: .85rem; text-align: center;
 }
 .hdl-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
 .hdl-btn-green { background: var(--hdl-green); color: #fff; }
 .hdl-btn-blue { background: var(--hdl-blue); color: #fff; }
-.hdl-btn-red { background: #fff; color: var(--hdl-red-d); }
-.hdl-label { display: block; font-size: .8rem; font-weight: 700; color: var(--hdl-muted); margin: 0 0 4px; }
+.hdl-btn-small { padding: 6px 12px; font-size: .75rem; }
+.hdl-btn-red { color: var(--hdl-red-d); }
+.hdl-label { display: block; font-size: .85rem; font-weight: 700; color: var(--hdl-muted); margin: 0 0 4px; }
 .hdl-input, .hdl-textarea { width: 100%; border: 3px solid var(--hdl-ink); border-radius: 14px; padding: 10px 12px; background: #fff; }
 .hdl-textarea { resize: vertical; min-height: 120px; }
 .hdl-input:focus, .hdl-textarea:focus { border-color: var(--hdl-blue); outline: 0; box-shadow: 0 0 0 4px #1cb0f633; }
 
+/* Team-Bilder */
+.hdl-avatar { flex: none; width: 60px; height: 60px; border: 3px solid var(--hdl-ink); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hdl-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hdl-avatar img.hdl-icon { width: 78%; height: 78%; object-fit: contain; }
+.hdl-avatar-sm { width: 52px; height: 52px; }
+.hdl-avatar-lg { width: 130px; height: 130px; border-radius: 22px; }
+
 /* Team-Formular */
-.hdl-team-edit { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 16px; border: 3px solid var(--hdl-ink); border-left-width: 14px; border-radius: 22px; margin-bottom: 16px; background: #fcfdff; }
-.hdl-photo { width: 150px; height: 150px; cursor: pointer; position: relative; }
-.hdl-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-.hdl-photo-clear { display: block; margin-top: 8px; border: 0; background: none; color: var(--hdl-muted); font-size: .8rem; text-decoration: underline; padding: 0; }
+.hdl-team-edit { display: grid; grid-template-columns: 140px 1fr; gap: 18px; padding: 16px; border: 3px solid var(--hdl-ink); border-left-width: 14px; border-radius: 22px; margin-bottom: 16px; background: #fcfdff; }
+.hdl-photo-col { display: grid; gap: 8px; justify-items: center; align-content: start; }
+.hdl-file { position: relative; overflow: hidden; }
+.hdl-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 .hdl-fields { display: grid; gap: 12px; min-width: 0; }
-.hdl-fields-top { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.hdl-fields-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hdl-team-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .hdl-team-no { font-weight: 700; padding: 4px 14px; border: 3px solid var(--hdl-ink); border-radius: 999px; }
 
@@ -99,55 +110,63 @@ body { margin: 0; }
 .hdl-scroll { overflow: auto; border: 3px solid var(--hdl-ink); border-radius: 22px; max-height: 78vh; background: #fff; }
 .hdl-table { border-collapse: separate; border-spacing: 0; width: 100%; }
 .hdl-th, .hdl-td { padding: 10px; border-bottom: 2px solid #e1e5ea; border-right: 2px solid #e1e5ea; text-align: center; vertical-align: middle; background: #fff; }
-.hdl-th { position: sticky; top: 0; z-index: 2; min-width: 128px; font-size: .88rem; border-bottom: 3px solid var(--hdl-ink); }
+.hdl-th { position: sticky; top: 0; z-index: 2; min-width: 128px; font-size: .92rem; border-bottom: 3px solid var(--hdl-ink); }
 .hdl-th-left, .hdl-td-left { position: sticky; left: 0; z-index: 1; text-align: left; min-width: 330px; max-width: 390px; border-right: 3px solid var(--hdl-ink); }
 .hdl-th-left { z-index: 3; background: var(--hdl-ink); color: #fff; }
-.hdl-team-cell { display: flex; gap: 12px; align-items: flex-start; }
-.hdl-thumb { width: 60px; height: 60px; flex: none; font-size: .6rem; padding: 2px; border-radius: 16px; }
-.hdl-avatar { width: 60px; height: 60px; flex: none; border-radius: 16px; border: 3px solid var(--hdl-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; }
-.hdl-avatar-sm { width: 52px; height: 52px; font-size: 1.3rem; }
+.hdl-team-cell { display: flex; gap: 12px; align-items: flex-start; padding-left: 6px; }
 .hdl-td-team { font-weight: 700; }
-.hdl-td-idea { font-weight: 700; color: var(--hdl-blue-d); font-size: .92rem; }
-.hdl-td-pitch { color: var(--hdl-muted); font-size: .85rem; margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.hdl-td-own { background: repeating-linear-gradient(45deg, #f3f4f7, #f3f4f7 8px, #e8eaef 8px, #e8eaef 16px); color: var(--hdl-muted); font-size: .8rem; }
+.hdl-td-idea { font-weight: 700; color: var(--hdl-blue-d); font-size: .95rem; }
+.hdl-td-pitch { color: var(--hdl-muted); font-size: .88rem; margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hdl-td-own { background: repeating-linear-gradient(45deg, #f3f4f7, #f3f4f7 8px, #e8eaef 8px, #e8eaef 16px); color: var(--hdl-muted); font-size: .82rem; }
 .hdl-th-sum, .hdl-td-sum { background: var(--hdl-cream); font-weight: 700; min-width: 112px; }
 .hdl-th-sum { color: var(--hdl-ink); }
-.hdl-budget { display: block; font-size: .75rem; font-weight: 700; margin-top: 4px; opacity: .95; }
+.hdl-budget { display: block; font-size: .78rem; font-weight: 700; margin-top: 4px; }
 .hdl-meter { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
-.hdl-meter i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); border: 1px solid rgba(0,0,0,.35); }
+.hdl-meter i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); border: 1px solid rgba(0,0,0,.4); }
 .hdl-meter i.hdl-on { background: #fff; }
 .hdl-th-dark .hdl-meter i.hdl-on { background: var(--hdl-ink); }
 
 .hdl-stepper { display: inline-flex; align-items: center; gap: 6px; }
-.hdl-step { width: 38px; height: 38px; border: 2px solid var(--hdl-ink); border-bottom-width: 4px; border-radius: 12px; background: var(--hdl-green); color: #fff; font-size: 1.3rem; line-height: 1; padding: 0; }
+.hdl-step { width: 40px; height: 40px; border: 2px solid var(--hdl-ink); border-bottom-width: 4px; border-radius: 12px; background: var(--hdl-green); color: #fff; font-size: 1.3rem; line-height: 1; padding: 0; }
 .hdl-step-minus { background: #fff; color: var(--hdl-red-d); }
 .hdl-step:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
-.hdl-step:disabled { background: #e8eaef; color: #aab0ba; border-color: #c5cad2; cursor: not-allowed; }
+.hdl-step:disabled { background: #e8eaef; color: #8a919c; border-color: #b9bec6; cursor: not-allowed; }
 .hdl-val { min-width: 46px; font-weight: 700; font-size: 1.05rem; }
 .hdl-val-on { color: var(--hdl-green-d); }
 
 /* Ergebnis */
-.hdl-winner { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; background: var(--hdl-yellow); border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); padding: 24px; margin-bottom: 18px; }
-.hdl-winner-img { width: 220px; height: 220px; background: #fff; border-radius: 24px; }
-.hdl-winner-tag { background: #fff; border: 3px solid var(--hdl-ink); display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+.hdl-winner { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; background: var(--hdl-yellow); border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); padding: 28px 24px 24px; margin-bottom: 18px; }
+.hdl-winner-img { position: relative; }
+.hdl-winner-img .hdl-avatar { width: 220px; height: 220px; border-radius: 26px; background: #fff; }
+.hdl-winner-img .hdl-avatar img { object-fit: contain; }
+.hdl-winner-img .hdl-avatar img.hdl-cover { object-fit: cover; }
+.hdl-crown { position: absolute; width: 72px; top: -38px; left: 74px; transform: rotate(-8deg); z-index: 1; }
+.hdl-winner-tag { background: #fff; border: 3px solid var(--hdl-ink); display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; }
 .hdl-winner-name { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; margin: 10px 0 2px; line-height: 1.15; }
-.hdl-winner-idea { font-size: 1.15rem; font-weight: 700; }
+.hdl-winner-idea { font-size: 1.2rem; font-weight: 700; }
 .hdl-winner-pitch { margin: 6px 0; white-space: pre-wrap; }
 .hdl-winner-sum { font-size: 1.5rem; font-weight: 700; margin-top: 6px; }
 
-.hdl-rank { display: grid; grid-template-columns: 44px 52px minmax(140px, 240px) 1fr 120px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px dashed #d1d6de; }
+.hdl-rank { display: grid; grid-template-columns: 44px 52px minmax(140px, 240px) 1fr 120px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px dashed #c3c9d2; }
 .hdl-rank:last-child { border-bottom: 0; }
 .hdl-rank-pos { font-weight: 700; text-align: center; font-size: 1.3rem; }
 .hdl-rank-name { font-weight: 700; overflow-wrap: anywhere; }
-.hdl-rank-name small { display: block; font-weight: 500; color: var(--hdl-muted); }
+.hdl-rank-name small { display: block; font-weight: 400; color: var(--hdl-muted); }
 .hdl-bar-wrap { background: #eceff3; border: 3px solid var(--hdl-ink); border-radius: 999px; height: 22px; overflow: hidden; }
 .hdl-bar { height: 100%; border-radius: 999px; transition: width .5s; }
 .hdl-rank-sum { font-weight: 700; text-align: right; }
 
-.hdl-msg { padding: 12px 16px; border: 3px solid var(--hdl-ink); border-radius: 16px; background: var(--hdl-cream); margin-bottom: 14px; font-weight: 700; }
+.hdl-msg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 3px solid var(--hdl-ink); border-radius: 16px; background: var(--hdl-cream); margin-bottom: 14px; font-weight: 700; }
+.hdl-msg img { width: 56px; flex: none; }
 
 @media (max-width: 760px) {
   .hdl-root { padding: 10px; }
+  .hdl-banner { height: 230px; }
+  .hdl-banner-text { max-width: 62%; left: 16px; top: 16px; }
+  .hdl-b-horst { width: 130px; }
+  .hdl-bubble, .hdl-b-duck, .hdl-b-fish, .hdl-b-seahorse { display: none; }
+  .hdl-b-boat { left: 58%; width: 80px; }
+  .hdl-colorline { margin-left: 0; }
   .hdl-team-edit { grid-template-columns: 1fr; }
   .hdl-fields-top { grid-template-columns: 1fr; }
   .hdl-winner { grid-template-columns: 1fr; }
@@ -163,26 +182,26 @@ body { margin: 0; }
 (function () {
   'use strict';
 
-  /* ===== EIGENE BILDER ==========================================
-     Pfade relativ zu dieser HTML-Datei. Den Ordner "bilder" mit
-     horst.png (und optional hero.png) neben die Datei legen.
-     Leer lassen = gestrichelter Platzhalter.
-     Team-Bilder werden direkt im Schritt "1 · Teams" hochgeladen.
-  ================================================================ */
   var CONFIG = {
-    logo: 'bilder/horst.png',   // Maskottchen im Kopf und beim Gewinner
-    banner: '',                 // z. B. 'bilder/hero.png' (breit, ca. 1600×300)
     title: 'Die Höhle der Boote',
-    subtitle: 'Investiere in die besten Bootsideen der anderen Teams.'
+    subtitle: 'Investiere in die besten Bootsideen der anderen Teams.',
+    bubble: 'Wer baut das beste Boot?',
+    teamsFile: 'teams.json',      // Teamnamen, Ideen, Pitch und Bildpfade
+    imageDir: 'bilder/teams/'     // hier liegen die Teambilder
   };
 
   var UNIT = 10000;          // ein Baustein = 10.000 €
   var UNITS_PER_TEAM = 10;   // 10 × 10.000 € = 100.000 €
-  var KEY = 'hdl-boot-v2';
-  // Hintergrundfarbe, Schriftfarbe pro Team
-  var PALETTE = [['#1cb0f6', '#fff'], ['#58cc02', '#fff'], ['#ffc800', '#232830'], ['#ff4b4b', '#fff'], ['#ce82ff', '#232830'], ['#ff9600', '#232830']];
+  var KEY = 'hdl-boot-v3';
+  // Teamfarbe, Schriftfarbe, Standard-Icon (aus dem TypeDesign-Lab)
+  var PALETTE = [
+    ['#1cb0f6', '#fff', 'e02C'], ['#58cc02', '#fff', 'e005'], ['#ffc800', '#232830', 'e003'],
+    ['#ff4b4b', '#fff', 'e02A'], ['#ce82ff', '#232830', 'e03C'], ['#ff9600', '#232830', 'e04D']
+  ];
+  var LIGHT = ['#d3effd', '#e0f6cc', '#fff1c4', '#ffdada', '#f1dcff', '#ffe5c2'];
 
-  var state = load();
+  var saved = loadSaved();
+  var state = saved || defaults();
   var view = 'setup';
   var app = document.getElementById('hdl-app');
 
@@ -192,16 +211,44 @@ body { margin: 0; }
     for (var i = 1; i <= 6; i++) teams.push(newTeam(i));
     return { teams: teams, votes: {} }; // votes["investor>target"] = Bausteine
   }
-  function load() {
+  function loadSaved() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
       if (s && s.teams && s.votes) return s;
     } catch (e) {}
-    return defaults();
+    return null;
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) { alert('Speicher voll – bitte kleinere Bilder verwenden.'); }
+  }
+
+  // Teams aus teams.json (liegt im Repo) laden – gilt für alle Geräte
+  function loadTeamsFile(keepVotes) {
+    return fetch(CONFIG.teamsFile, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.teams || !j.teams.length) return;
+        state.teams = j.teams.map(function (t, i) {
+          var img = t.img ? String(t.img) : '';
+          if (img && !/^(data:|https?:|bilder\/|\/)/.test(img)) img = CONFIG.imageDir + img;
+          return { name: t.name || 'Team ' + (i + 1), idea: t.idea || '', pitch: t.pitch || '', img: img };
+        });
+        if (!keepVotes) state.votes = {};
+        save(); render();
+      })
+      .catch(function () {});
+  }
+
+  function exportTeams() {
+    var data = { teams: state.teams.map(function (t) {
+      return { name: t.name, idea: t.idea, pitch: t.pitch, img: /^data:/.test(t.img) ? '' : t.img.replace(CONFIG.imageDir, '') };
+    }) };
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = 'teams.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
   }
 
   function esc(t) {
@@ -222,17 +269,13 @@ body { margin: 0; }
     for (var i = 0; i < state.teams.length; i++) s += vote(i, t);
     return s;
   }
-  function slot(src, cls, label, contain) {
-    return src
-      ? '<div class="hdl-img-slot hdl-img-slot-filled ' + cls + '"><img src="' + esc(src) + '" alt=""' + (contain ? ' class="hdl-contain"' : '') + '></div>'
-      : '<div class="hdl-img-slot ' + cls + '">' + esc(label) + '</div>';
-  }
-  // Teambild oder farbiger Buchstabe, falls noch kein Bild vorhanden
+  function icon(name, cls) { return '<img class="' + (cls || '') + '" src="bilder/' + name + '.png" alt="">'; }
+
+  // Eigenes Teambild oder das Standard-Icon des Teams
   function avatar(i, cls) {
     var t = state.teams[i];
-    if (t.img) return slot(t.img, 'hdl-thumb ' + (cls || ''), '');
-    return '<div class="hdl-avatar ' + (cls || '') + '" style="background:' + pal(i)[0] + ';color:' + pal(i)[1] + '">' +
-      esc((t.name.trim()[0] || '?').toUpperCase()) + '</div>';
+    return '<div class="hdl-avatar ' + (cls || '') + '" style="background:' + LIGHT[i % LIGHT.length] + '">' +
+      (t.img ? '<img src="' + esc(t.img) + '" alt="">' : icon(pal(i)[2], 'hdl-icon')) + '</div>';
   }
   function meter(left) {
     var h = '<span class="hdl-meter" aria-hidden="true">';
@@ -240,43 +283,60 @@ body { margin: 0; }
     return h + '</span>';
   }
 
+  function banner() {
+    return '<div class="hdl-banner"><div class="hdl-banner-text"><h1 class="hdl-title">' + esc(CONFIG.title) + '</h1>' +
+      '<p class="hdl-sub">' + esc(CONFIG.subtitle) + '</p></div>' +
+      '<div class="hdl-water"></div>' +
+      icon('e003', 'hdl-b-item hdl-b-fish') + icon('e005', 'hdl-b-item hdl-b-duck') + icon('e03C', 'hdl-b-item hdl-b-seahorse') +
+      '<div class="hdl-waves"></div>' + icon('e02C', 'hdl-b-item hdl-b-boat') +
+      '<div class="hdl-bubble">' + esc(CONFIG.bubble) + '</div>' +
+      '<img class="hdl-b-item hdl-b-horst" src="bilder/horst.png" alt="Horst, das Maskottchen"></div>';
+  }
+
   function render() {
-    var tabs = [['setup', '1 · Teams & Pitch'], ['vote', '2 · Investieren'], ['result', '3 · Ergebnis']];
-    var h = '<div class="hdl-wrap"><header class="hdl-header">' +
-      slot(CONFIG.banner, 'hdl-banner', 'Banner-Bild hier einfügen (CONFIG.banner)') +
-      '<div class="hdl-head-row">' + slot(CONFIG.logo, 'hdl-logo', 'Logo (CONFIG.logo)', true) +
-      '<div class="hdl-head-text"><h1 class="hdl-title">' + esc(CONFIG.title) + '</h1><p class="hdl-sub">' + esc(CONFIG.subtitle) + '</p>' +
+    var tabs = [['setup', '1 · Teams & Pitch', 'e02C'], ['vote', '2 · Investieren', 'e033'], ['result', '3 · Ergebnis', 'e01C']];
+    var h = '<div class="hdl-wrap"><header class="hdl-header">' + banner() +
+      '<div class="hdl-head-row"><div class="hdl-pill">Budget pro Team: ' + eur(UNITS_PER_TEAM * UNIT) + '</div>' +
       '<div class="hdl-colorline" aria-hidden="true">' +
-      PALETTE.map(function (p) { return '<span class="hdl-dot" style="background:' + p[0] + '"></span>'; }).join('') + '</div></div>' +
-      '<div class="hdl-pill">Budget pro Team: ' + eur(UNITS_PER_TEAM * UNIT) + '</div></div></header>' +
+      PALETTE.map(function (p) { return '<span class="hdl-dot" style="background:' + p[0] + '"></span>'; }).join('') + '</div></div></header>' +
       '<nav class="hdl-tabs" role="tablist">';
     tabs.forEach(function (t, k) {
-      h += '<button class="hdl-tab hdl-tab-' + (k + 1) + '" role="tab" data-hdl-view="' + t[0] + '" aria-selected="' + (view === t[0]) + '">' + t[1] + '</button>';
+      h += '<button class="hdl-tab hdl-tab-' + (k + 1) + '" role="tab" data-hdl-view="' + t[0] + '" aria-selected="' + (view === t[0]) + '">' +
+        icon(t[2]) + t[1] + '</button>';
     });
     h += '</nav><main>' + (view === 'setup' ? setupView() : view === 'vote' ? voteView() : resultView()) + '</main></div>';
     app.innerHTML = h;
   }
 
+  function msg(text) { return '<div class="hdl-msg"><img src="bilder/horst.png" alt="">' + text + '</div>'; }
+
   function setupView() {
     var h = '<section class="hdl-card"><h2 class="hdl-h2">Teams &amp; Bootsideen</h2>' +
-      '<p class="hdl-hint">Bild hochladen, Idee benennen und den Pitch beschreiben. Alles wird automatisch gespeichert.</p>';
+      '<p class="hdl-hint">Idee benennen, Pitch beschreiben, Bild wählen. Änderungen werden in diesem Browser gespeichert.</p>' +
+      '<p class="hdl-note"><b>Dauerhaft für alle Geräte:</b> Bilder in den Ordner <code>' + esc(CONFIG.imageDir) + '</code> im Repo legen, ' +
+      'dann hier den Dateinamen eintragen und <b>„teams.json laden/speichern“</b> nutzen – die Datei <code>' + esc(CONFIG.teamsFile) + '</code> ins Repo hochladen.</p>';
     state.teams.forEach(function (t, i) {
-      h += '<div class="hdl-team-edit" style="border-left-color:' + pal(i)[0] + '"><div>' +
-        '<label class="hdl-photo">' + slot(t.img, 'hdl-photo', '📷 Teambild hochladen') +
-        '<input type="file" accept="image/*" data-hdl-file="' + i + '" aria-label="Bild für Team ' + (i + 1) + ' hochladen"></label>' +
-        (t.img ? '<button class="hdl-photo-clear" data-hdl-clearimg="' + i + '">Bild entfernen</button>' : '') +
+      var path = /^data:/.test(t.img) ? '' : t.img.replace(CONFIG.imageDir, '');
+      h += '<div class="hdl-team-edit" style="border-left-color:' + pal(i)[0] + '"><div class="hdl-photo-col">' +
+        avatar(i, 'hdl-avatar-lg') +
+        '<label class="hdl-btn hdl-btn-small hdl-file">Foto wählen<input type="file" accept="image/*" data-hdl-file="' + i + '" aria-label="Foto für Team ' + (i + 1) + ' wählen"></label>' +
+        (t.img ? '<button class="hdl-btn hdl-btn-small hdl-btn-red" data-hdl-clearimg="' + i + '">Zurücksetzen</button>' : '') +
         '</div><div class="hdl-fields">' +
         '<div class="hdl-team-head"><span class="hdl-team-no" style="background:' + pal(i)[0] + ';color:' + pal(i)[1] + '">Team ' + (i + 1) + '</span>' +
-        '<button class="hdl-btn hdl-btn-red" data-hdl-remove="' + i + '">Entfernen</button></div>' +
+        '<button class="hdl-btn hdl-btn-small hdl-btn-red" data-hdl-remove="' + i + '">Entfernen</button></div>' +
         '<div class="hdl-fields-top"><div><label class="hdl-label" for="hdl-n' + i + '">Teamname</label>' +
         '<input id="hdl-n' + i + '" class="hdl-input" data-hdl-name="' + i + '" value="' + esc(t.name) + '" placeholder="z. B. Die Wellenreiter"></div>' +
         '<div><label class="hdl-label" for="hdl-i' + i + '">Bootsidee (Kurztitel)</label>' +
         '<input id="hdl-i' + i + '" class="hdl-input" data-hdl-idea="' + i + '" value="' + esc(t.idea) + '" placeholder="z. B. Solarkatamaran"></div></div>' +
+        '<div><label class="hdl-label" for="hdl-f' + i + '">Bilddatei im Repo (Ordner ' + esc(CONFIG.imageDir) + ')</label>' +
+        '<input id="hdl-f' + i + '" class="hdl-input" data-hdl-path="' + i + '" value="' + esc(path) + '" placeholder="z. B. team1.jpg"></div>' +
         '<div><label class="hdl-label" for="hdl-p' + i + '">Pitch – Was macht das Boot besonders? Warum sollen alle investieren?</label>' +
         '<textarea id="hdl-p' + i + '" class="hdl-textarea" data-hdl-pitch="' + i + '" placeholder="Material, Antrieb, Zielgruppe, Besonderheit …">' + esc(t.pitch) + '</textarea></div>' +
         '</div></div>';
     });
     h += '<div class="hdl-row"><button class="hdl-btn" data-hdl-add="1">＋ Team hinzufügen</button>' +
+      '<button class="hdl-btn hdl-btn-blue" data-hdl-export="1">teams.json speichern ↓</button>' +
+      '<button class="hdl-btn hdl-btn-blue" data-hdl-loadfile="1">teams.json laden ↑</button>' +
       '<button class="hdl-btn hdl-btn-green" data-hdl-view="vote">Weiter zum Investieren →</button>' +
       '<button class="hdl-btn hdl-btn-red" data-hdl-reset="1">Alles zurücksetzen</button></div></section>';
     return h;
@@ -284,7 +344,7 @@ body { margin: 0; }
 
   function voteView() {
     var n = state.teams.length;
-    if (n < 2) return '<div class="hdl-msg">Bitte zuerst mindestens 2 Teams anlegen.</div>';
+    if (n < 2) return msg('Bitte zuerst mindestens 2 Teams anlegen.');
     var h = '<section class="hdl-card"><h2 class="hdl-h2">Investieren</h2>' +
       '<p class="hdl-hint">Jede Spalte ist ein Investor-Team. Mit ＋ / − verteilt ihr Bausteine à ' + eur(UNIT) +
       ' (insgesamt ' + UNITS_PER_TEAM + ' pro Team, nicht ins eigene Boot). Alles auf eine Idee oder aufteilen – beides ist erlaubt.</p>' +
@@ -297,7 +357,7 @@ body { margin: 0; }
     h += '<th class="hdl-th hdl-th-sum">Summe</th></tr></thead><tbody>';
     for (var t = 0; t < n; t++) {
       var tm = state.teams[t];
-      h += '<tr><td class="hdl-td hdl-td-left" style="box-shadow: inset 10px 0 0 ' + pal(t)[0] + '"><div class="hdl-team-cell" style="padding-left:6px">' + avatar(t) +
+      h += '<tr><td class="hdl-td hdl-td-left" style="box-shadow: inset 10px 0 0 ' + pal(t)[0] + '"><div class="hdl-team-cell">' + avatar(t) +
         '<div><div class="hdl-td-team">' + esc(tm.name) + '</div>' +
         '<div class="hdl-td-idea">' + esc(tm.idea || '– noch keine Idee –') + '</div>' +
         (tm.pitch ? '<div class="hdl-td-pitch">' + esc(tm.pitch) + '</div>' : '') + '</div></div></td>';
@@ -319,23 +379,21 @@ body { margin: 0; }
 
   function resultView() {
     var n = state.teams.length;
-    if (n < 2) return '<div class="hdl-msg">Bitte zuerst Teams anlegen.</div>';
+    if (n < 2) return msg('Bitte zuerst Teams anlegen.');
     var rows = state.teams.map(function (t, i) { return { i: i, t: t, sum: received(i) * UNIT }; });
     rows.sort(function (a, b) { return b.sum - a.sum; });
     var max = rows[0].sum, total = rows.reduce(function (s, r) { return s + r.sum; }, 0);
     var h = '', open = [];
     for (var i = 0; i < n; i++) if (spent(i) < UNITS_PER_TEAM) open.push(state.teams[i].name);
-    if (open.length) h += '<div class="hdl-msg">Noch nicht alles investiert: ' + open.map(esc).join(', ') + '</div>';
-    if (total === 0) return h + '<div class="hdl-msg">Noch keine Investitionen vergeben.</div>';
+    if (open.length) h += msg('Noch nicht alles investiert: ' + open.map(esc).join(', '));
+    if (total === 0) return h + msg('Noch keine Investitionen vergeben.');
     var winners = rows.filter(function (r) { return r.sum === max; });
-    var w = winners[0];
-    var wImg = winners.length === 1 && w.t.img ? w.t.img : CONFIG.logo;
-    h += '<section class="hdl-winner">' + slot(wImg, 'hdl-winner-img', 'Siegerbild', !(winners.length === 1 && w.t.img)) +
-      '<div><span class="hdl-winner-tag">🏆 ' + (winners.length > 1 ? 'Gleichstand' : 'Gewinner') + '</span>' +
+    var w = winners[0], single = winners.length === 1;
+    h += '<section class="hdl-winner"><div class="hdl-winner-img">' + icon('e01C', 'hdl-crown') +
+      '<div class="hdl-avatar">' + (single && w.t.img ? '<img class="hdl-cover" src="' + esc(w.t.img) + '" alt="">' : '<img src="bilder/horst.png" alt="">') + '</div></div>' +
+      '<div><span class="hdl-winner-tag">🏆 ' + (single ? 'Gewinner' : 'Gleichstand') + '</span>' +
       '<div class="hdl-winner-name">' + winners.map(function (x) { return esc(x.t.name); }).join(' &amp; ') + '</div>' +
-      (winners.length === 1
-        ? '<div class="hdl-winner-idea">' + esc(w.t.idea) + '</div>' + (w.t.pitch ? '<p class="hdl-winner-pitch">' + esc(w.t.pitch) + '</p>' : '')
-        : '') +
+      (single ? '<div class="hdl-winner-idea">' + esc(w.t.idea) + '</div>' + (w.t.pitch ? '<p class="hdl-winner-pitch">' + esc(w.t.pitch) + '</p>' : '') : '') +
       '<div class="hdl-winner-sum">' + eur(max) + ' investiert</div></div></section>' +
       '<section class="hdl-card"><h2 class="hdl-h2">Rangliste</h2>';
     var pos = 0, prev = null;
@@ -374,6 +432,10 @@ body { margin: 0; }
     if (d.hdlView) { view = d.hdlView; render(); window.scrollTo(0, 0); }
     else if (d.hdlAdd) {
       state.teams.push(newTeam(state.teams.length + 1)); save(); render();
+    } else if (d.hdlExport) {
+      exportTeams();
+    } else if (d.hdlLoadfile) {
+      loadTeamsFile(true);
     } else if (d.hdlClearimg !== undefined) {
       state.teams[+d.hdlClearimg].img = ''; save(); render();
     } else if (d.hdlRemove !== undefined) {
@@ -388,7 +450,7 @@ body { margin: 0; }
       });
       state.votes = nv; save(); render();
     } else if (d.hdlReset) {
-      if (confirm('Wirklich alles löschen (Teams und Investitionen)?')) { state = defaults(); save(); render(); }
+      if (confirm('Wirklich alles löschen (Teams und Investitionen)?')) { state = defaults(); save(); render(); loadTeamsFile(false); }
     } else if (d.hdlStep) {
       var from = +d.hdlFrom, to = +d.hdlTo, delta = +d.hdlStep;
       var nvv = vote(from, to) + delta;
@@ -407,8 +469,15 @@ body { margin: 0; }
     if (d.hdlName !== undefined) state.teams[+d.hdlName].name = e.target.value;
     else if (d.hdlIdea !== undefined) state.teams[+d.hdlIdea].idea = e.target.value;
     else if (d.hdlPitch !== undefined) state.teams[+d.hdlPitch].pitch = e.target.value;
-    else return;
+    else if (d.hdlPath !== undefined) {
+      var v = e.target.value.trim();
+      state.teams[+d.hdlPath].img = v ? (/^(https?:|bilder\/|\/)/.test(v) ? v : CONFIG.imageDir + v) : '';
+    } else return;
     save();
+  });
+  // Bild erst nach Verlassen des Feldes neu anzeigen
+  app.addEventListener('focusout', function (e) {
+    if (e.target.dataset && e.target.dataset.hdlPath !== undefined) render();
   });
 
   app.addEventListener('change', function (e) {
@@ -419,6 +488,8 @@ body { margin: 0; }
   });
 
   render();
+  // Erster Besuch in diesem Browser: Teams aus teams.json übernehmen
+  if (!saved) loadTeamsFile(false);
 })();
 </script>
 </body>
