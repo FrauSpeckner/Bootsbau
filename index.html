@@ -268,7 +268,7 @@ body { margin: 0; }
       ['Zusammenarbeit', ['sehr konstruktiv, alle beteiligt', 'gut kooperiert', 'überwiegend gut', 'teilweise Konflikte', 'mangelhaft']],
       ['Einhaltung des Kanban-Plans', ['vollständig & eigenständig', 'gut eingehalten', 'teilweise eingehalten', 'unsystematisch', 'nicht genutzt']]] }
   ];
-  var NOTES = ['Note 1', 'Note 2', 'Note 3', 'Note 4', 'Note 5/6'];
+  var NOTES = ['Note 1 = 5 Punkte', 'Note 2 = 4 Punkte', 'Note 3 = 3 Punkte', 'Note 4 = 2 Punkte', 'Note 5/6 = 1 Punkt'];
   var evTeam = 0;
   var app = document.getElementById('hdl-app');
 
@@ -439,16 +439,16 @@ body { margin: 0; }
 
   // Bewertungsraster
   function gKey(t, g, i) { return t + '.' + g + '.' + i; }
-  function fmt(x) { return x == null ? '–' : x.toFixed(1).replace('.', ','); }
-  function groupAvg(t, g) {
-    var sum = 0, cnt = 0;
-    CRIT[g].items.forEach(function (_, i) { var v = state.grades[gKey(t, g, i)]; if (v) { sum += v; cnt++; } });
-    return cnt ? sum / cnt : null;
+  function pts(v) { return v ? 6 - v : 0; }
+  function groupPts(t, g) {
+    var sum = 0;
+    CRIT[g].items.forEach(function (_, i) { sum += pts(state.grades[gKey(t, g, i)]); });
+    return sum;
   }
-  function totalAvg(t) {
-    var sum = 0, cnt = 0;
-    CRIT.forEach(function (_, g) { var a = groupAvg(t, g); if (a != null) { sum += a; cnt++; } });
-    return cnt ? sum / cnt : null;
+  function totalPts(t) {
+    var sum = 0;
+    CRIT.forEach(function (_, g) { sum += groupPts(t, g); });
+    return sum;
   }
   function gradedCount(t) {
     var c = 0;
@@ -456,25 +456,26 @@ body { margin: 0; }
     return c;
   }
   var CRIT_TOTAL = CRIT.reduce(function (s, c) { return s + c.items.length; }, 0);
+  var MAX_PTS = CRIT_TOTAL * 5;
 
   function gradeView() {
     if (evTeam >= state.teams.length) evTeam = 0;
     var t = evTeam, tm = state.teams[t];
     var h = '<section class="hdl-card"><h2 class="hdl-h2">Bewertung</h2>' +
-      '<p class="hdl-hint">Team wählen und pro Kriterium die passende Note anklicken. Nochmal klicken nimmt die Note zurück.</p><div class="hdl-chips">';
+      '<p class="hdl-hint">Team wählen und pro Kriterium die passende Stufe anklicken (Note 1 = 5 Punkte … Note 5/6 = 1 Punkt). Nochmal klicken nimmt die Auswahl zurück.</p><div class="hdl-chips">';
     state.teams.forEach(function (x, i) {
       h += '<button class="hdl-chip" data-hdl-evteam="' + i + '" aria-pressed="' + (i === t) + '" style="--hdl-tc:' + pal(i)[0] + ';--hdl-tl:' + LIGHT[i % LIGHT.length] + '">' +
         esc(x.name) + ' <span>' + gradedCount(i) + '/' + CRIT_TOTAL + '</span></button>';
     });
     h += '</div><div class="hdl-ev-head" style="background:' + LIGHT[t % LIGHT.length] + '">' + avatar(t, 'hdl-avatar-sm') +
       '<div><div class="hdl-td-team">' + esc(tm.name) + '</div><div class="hdl-td-idea">' + esc(tm.idea || '') + '</div></div>' +
-      '<div class="hdl-ev-total">Gesamt Ø <b>' + fmt(totalAvg(t)) + '</b></div></div>' +
+      '<div class="hdl-ev-total">Gesamt <b>' + totalPts(t) + '</b> / ' + MAX_PTS + ' Punkte</div></div>' +
       '<div class="hdl-scroll"><table class="hdl-table hdl-ev-table"><thead><tr><th class="hdl-th hdl-th-left hdl-ev-first">Kriterium</th>';
     NOTES.forEach(function (n) { h += '<th class="hdl-th hdl-ev-th">' + n + '</th>'; });
     h += '</tr></thead><tbody>';
     CRIT.forEach(function (cg, g) {
       h += '<tr><td class="hdl-td hdl-ev-group" colspan="6" style="background:' + cg.c + '">' + esc(cg.g) +
-        '<span>Ø ' + fmt(groupAvg(t, g)) + '</span></td></tr>';
+        '<span>' + groupPts(t, g) + ' / ' + cg.items.length * 5 + ' Punkte</span></td></tr>';
       cg.items.forEach(function (it, i) {
         var cur = state.grades[gKey(t, g, i)] || 0;
         h += '<tr><td class="hdl-td hdl-td-left hdl-ev-first" style="box-shadow: inset 8px 0 0 ' + cg.c + '"><b>' + esc(it[0]) + '</b></td>';
@@ -499,15 +500,15 @@ body { margin: 0; }
     state.teams.forEach(function (tm, t) {
       h += '<section class="hdl-pr-page"><h1 class="hdl-pr-title">Bewertung – ' + esc(CONFIG.title) + '</h1>' +
         '<div class="hdl-pr-team"><b>' + esc(tm.name) + '</b>' + (tm.idea ? ' · ' + esc(tm.idea) : '') + '</div>' +
-        '<table class="hdl-pr-table"><thead><tr><th>Kriterium</th><th>Note</th><th>Beschreibung</th></tr></thead><tbody>';
+        '<table class="hdl-pr-table"><thead><tr><th>Kriterium</th><th>Punkte</th><th>Beschreibung</th></tr></thead><tbody>';
       CRIT.forEach(function (cg, g) {
-        h += '<tr class="hdl-pr-group" style="background:' + cg.c + '"><td colspan="2">' + esc(cg.g) + '</td><td>Ø ' + fmt(groupAvg(t, g)) + '</td></tr>';
+        h += '<tr class="hdl-pr-group" style="background:' + cg.c + '"><td colspan="2">' + esc(cg.g) + '</td><td>' + groupPts(t, g) + ' / ' + cg.items.length * 5 + ' Punkte</td></tr>';
         cg.items.forEach(function (it, i) {
           var v = state.grades[gKey(t, g, i)];
-          h += '<tr><td>' + esc(it[0]) + '</td><td class="hdl-pr-note">' + (v ? NOTES[v - 1].replace('Note ', '') : '–') + '</td><td>' + (v ? esc(it[1][v - 1]) : '') + '</td></tr>';
+          h += '<tr><td>' + esc(it[0]) + '</td><td class="hdl-pr-note">' + (v ? pts(v) : '–') + '</td><td>' + (v ? esc(it[1][v - 1]) : '') + '</td></tr>';
         });
       });
-      h += '</tbody></table><div class="hdl-pr-total">Gesamtdurchschnitt: <b>' + fmt(totalAvg(t)) + '</b></div>' +
+      h += '</tbody></table><div class="hdl-pr-total">Gesamtpunktzahl: <b>' + totalPts(t) + ' / ' + MAX_PTS + ' Punkte</b></div>' +
         (state.notes[t] ? '<div class="hdl-pr-notes"><b>Anmerkungen</b><p>' + esc(state.notes[t]) + '</p></div>' : '') + '</section>';
     });
     return h + '</div>';
