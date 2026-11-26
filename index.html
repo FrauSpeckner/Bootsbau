@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Höhle der Boote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Alle Klassen tragen das Präfix "hdl-" und sind unter .hdl-root gekapselt. */
+body { margin: 0; }
+.hdl-root, .hdl-root *, .hdl-root *::before, .hdl-root *::after { box-sizing: border-box; }
+.hdl-root {
+  --hdl-ink: #232830; --hdl-muted: #5b6573; --hdl-sky: #d6ecfa; --hdl-cream: #fff1c4;
+  --hdl-green: #58cc02; --hdl-green-d: #46a302;
+  --hdl-blue: #1cb0f6; --hdl-blue-d: #1490c8;
+  --hdl-yellow: #ffc800; --hdl-yellow-d: #d9a900;
+  --hdl-red: #ff4b4b; --hdl-red-d: #d33a3a;
+  --hdl-purple: #ce82ff; --hdl-purple-d: #a568cc;
+  --hdl-orange: #ff9600; --hdl-orange-d: #cc7800;
+  --hdl-shadow: 4px 4px 0 #b9bec6;
+  min-height: 100vh; padding: 20px; color: var(--hdl-ink);
+  background-color: var(--hdl-sky);
+  background-image: radial-gradient(#ffffff88 2px, transparent 2px); background-size: 28px 28px;
+  font-family: "Comfortaa", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500; font-size: 16px; line-height: 1.45;
+}
+.hdl-root button, .hdl-root input, .hdl-root textarea { font: inherit; color: inherit; }
+.hdl-root button { cursor: pointer; font-weight: 700; }
+.hdl-root :focus-visible { outline: 3px solid var(--hdl-purple-d); outline-offset: 2px; }
+.hdl-wrap { max-width: 1200px; margin: 0 auto; }
+
+/* Bildplatzhalter */
+.hdl-img-slot {
+  display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+  background: #fff; border: 3px dashed #8a94a3; color: var(--hdl-muted);
+  font-size: .78rem; font-weight: 700; border-radius: 18px; padding: 6px;
+}
+.hdl-img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hdl-img-slot-filled { border: 3px solid var(--hdl-ink); padding: 0; background: #fff; }
+.hdl-img-slot-filled img.hdl-contain { object-fit: contain; }
+
+/* Kopfbereich */
+.hdl-header { background: #fff; border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); overflow: hidden; }
+.hdl-banner { width: 100%; height: 150px; border-radius: 0; border-width: 0 0 3px 0; }
+.hdl-head-row { display: flex; align-items: center; gap: 18px; padding: 16px 22px; flex-wrap: wrap; background: var(--hdl-cream); }
+.hdl-logo { width: 104px; height: 104px; flex: none; border: 0; background: none; padding: 0; }
+.hdl-logo img { object-fit: contain; }
+.hdl-logo.hdl-img-slot:not(.hdl-img-slot-filled) { border: 3px dashed #8a94a3; background: #fff; }
+.hdl-head-text { flex: 1 1 260px; min-width: 0; }
+.hdl-title { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+.hdl-sub { margin: 4px 0 0; color: var(--hdl-muted); }
+.hdl-colorline { display: flex; gap: 8px; margin-top: 10px; }
+.hdl-dot { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--hdl-ink); }
+.hdl-pill { background: var(--hdl-yellow); border: 3px solid var(--hdl-ink); box-shadow: 3px 3px 0 #b9bec6; border-radius: 999px; padding: 8px 16px; font-weight: 700; }
+
+/* Navigation */
+.hdl-tabs { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
+.hdl-tab {
+  flex: 1 1 180px; background: #fff; border: 3px solid var(--hdl-ink); border-radius: 999px; padding: 12px 16px;
+  box-shadow: 0 4px 0 var(--hdl-ink); transition: transform .08s, box-shadow .08s;
+}
+.hdl-tab:hover { transform: translateY(-1px); }
+.hdl-tab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hdl-ink); }
+.hdl-tab[aria-selected="true"] { background: var(--hdl-green); color: #fff; }
+.hdl-tab-1[aria-selected="true"] { background: var(--hdl-blue); }
+.hdl-tab-3[aria-selected="true"] { background: var(--hdl-orange); }
+
+.hdl-card { background: #fff; border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); padding: 22px; margin-bottom: 18px; }
+.hdl-h2 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 700; }
+.hdl-hint { margin: 0 0 16px; color: var(--hdl-muted); }
+
+/* Buttons und Felder (3D-Stil) */
+.hdl-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.hdl-btn {
+  border: 2px solid var(--hdl-ink); border-bottom-width: 5px; border-radius: 16px; padding: 10px 20px;
+  background: #fff; color: var(--hdl-ink); text-transform: uppercase; letter-spacing: .03em; font-size: .85rem;
+}
+.hdl-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
+.hdl-btn-green { background: var(--hdl-green); color: #fff; }
+.hdl-btn-blue { background: var(--hdl-blue); color: #fff; }
+.hdl-btn-red { background: #fff; color: var(--hdl-red-d); }
+.hdl-label { display: block; font-size: .8rem; font-weight: 700; color: var(--hdl-muted); margin: 0 0 4px; }
+.hdl-input, .hdl-textarea { width: 100%; border: 3px solid var(--hdl-ink); border-radius: 14px; padding: 10px 12px; background: #fff; }
+.hdl-textarea { resize: vertical; min-height: 120px; }
+.hdl-input:focus, .hdl-textarea:focus { border-color: var(--hdl-blue); outline: 0; box-shadow: 0 0 0 4px #1cb0f633; }
+
+/* Team-Formular */
+.hdl-team-edit { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 16px; border: 3px solid var(--hdl-ink); border-left-width: 14px; border-radius: 22px; margin-bottom: 16px; background: #fcfdff; }
+.hdl-photo { width: 150px; height: 150px; cursor: pointer; position: relative; }
+.hdl-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.hdl-photo-clear { display: block; margin-top: 8px; border: 0; background: none; color: var(--hdl-muted); font-size: .8rem; text-decoration: underline; padding: 0; }
+.hdl-fields { display: grid; gap: 12px; min-width: 0; }
+.hdl-fields-top { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.hdl-team-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hdl-team-no { font-weight: 700; padding: 4px 14px; border: 3px solid var(--hdl-ink); border-radius: 999px; }
+
+/* Abstimmungstabelle */
+.hdl-scroll { overflow: auto; border: 3px solid var(--hdl-ink); border-radius: 22px; max-height: 78vh; background: #fff; }
+.hdl-table { border-collapse: separate; border-spacing: 0; width: 100%; }
+.hdl-th, .hdl-td { padding: 10px; border-bottom: 2px solid #e1e5ea; border-right: 2px solid #e1e5ea; text-align: center; vertical-align: middle; background: #fff; }
+.hdl-th { position: sticky; top: 0; z-index: 2; min-width: 128px; font-size: .88rem; border-bottom: 3px solid var(--hdl-ink); }
+.hdl-th-left, .hdl-td-left { position: sticky; left: 0; z-index: 1; text-align: left; min-width: 330px; max-width: 390px; border-right: 3px solid var(--hdl-ink); }
+.hdl-th-left { z-index: 3; background: var(--hdl-ink); color: #fff; }
+.hdl-team-cell { display: flex; gap: 12px; align-items: flex-start; }
+.hdl-thumb { width: 60px; height: 60px; flex: none; font-size: .6rem; padding: 2px; border-radius: 16px; }
+.hdl-avatar { width: 60px; height: 60px; flex: none; border-radius: 16px; border: 3px solid var(--hdl-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; }
+.hdl-avatar-sm { width: 52px; height: 52px; font-size: 1.3rem; }
+.hdl-td-team { font-weight: 700; }
+.hdl-td-idea { font-weight: 700; color: var(--hdl-blue-d); font-size: .92rem; }
+.hdl-td-pitch { color: var(--hdl-muted); font-size: .85rem; margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hdl-td-own { background: repeating-linear-gradient(45deg, #f3f4f7, #f3f4f7 8px, #e8eaef 8px, #e8eaef 16px); color: var(--hdl-muted); font-size: .8rem; }
+.hdl-th-sum, .hdl-td-sum { background: var(--hdl-cream); font-weight: 700; min-width: 112px; }
+.hdl-th-sum { color: var(--hdl-ink); }
+.hdl-budget { display: block; font-size: .75rem; font-weight: 700; margin-top: 4px; opacity: .95; }
+.hdl-meter { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+.hdl-meter i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); border: 1px solid rgba(0,0,0,.35); }
+.hdl-meter i.hdl-on { background: #fff; }
+.hdl-th-dark .hdl-meter i.hdl-on { background: var(--hdl-ink); }
+
+.hdl-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.hdl-step { width: 38px; height: 38px; border: 2px solid var(--hdl-ink); border-bottom-width: 4px; border-radius: 12px; background: var(--hdl-green); color: #fff; font-size: 1.3rem; line-height: 1; padding: 0; }
+.hdl-step-minus { background: #fff; color: var(--hdl-red-d); }
+.hdl-step:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+.hdl-step:disabled { background: #e8eaef; color: #aab0ba; border-color: #c5cad2; cursor: not-allowed; }
+.hdl-val { min-width: 46px; font-weight: 700; font-size: 1.05rem; }
+.hdl-val-on { color: var(--hdl-green-d); }
+
+/* Ergebnis */
+.hdl-winner { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; background: var(--hdl-yellow); border: 3px solid var(--hdl-ink); border-radius: 28px; box-shadow: var(--hdl-shadow); padding: 24px; margin-bottom: 18px; }
+.hdl-winner-img { width: 220px; height: 220px; background: #fff; border-radius: 24px; }
+.hdl-winner-tag { background: #fff; border: 3px solid var(--hdl-ink); display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+.hdl-winner-name { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; margin: 10px 0 2px; line-height: 1.15; }
+.hdl-winner-idea { font-size: 1.15rem; font-weight: 700; }
+.hdl-winner-pitch { margin: 6px 0; white-space: pre-wrap; }
+.hdl-winner-sum { font-size: 1.5rem; font-weight: 700; margin-top: 6px; }
+
+.hdl-rank { display: grid; grid-template-columns: 44px 52px minmax(140px, 240px) 1fr 120px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px dashed #d1d6de; }
+.hdl-rank:last-child { border-bottom: 0; }
+.hdl-rank-pos { font-weight: 700; text-align: center; font-size: 1.3rem; }
+.hdl-rank-name { font-weight: 700; overflow-wrap: anywhere; }
+.hdl-rank-name small { display: block; font-weight: 500; color: var(--hdl-muted); }
+.hdl-bar-wrap { background: #eceff3; border: 3px solid var(--hdl-ink); border-radius: 999px; height: 22px; overflow: hidden; }
+.hdl-bar { height: 100%; border-radius: 999px; transition: width .5s; }
+.hdl-rank-sum { font-weight: 700; text-align: right; }
+
+.hdl-msg { padding: 12px 16px; border: 3px solid var(--hdl-ink); border-radius: 16px; background: var(--hdl-cream); margin-bottom: 14px; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .hdl-root { padding: 10px; }
+  .hdl-team-edit { grid-template-columns: 1fr; }
+  .hdl-fields-top { grid-template-columns: 1fr; }
+  .hdl-winner { grid-template-columns: 1fr; }
+  .hdl-rank { grid-template-columns: 30px 46px 1fr 90px; }
+  .hdl-rank .hdl-bar-wrap { grid-column: 1 / -1; }
+  .hdl-th-left, .hdl-td-left { min-width: 250px; }
+}
+</style>
+</head>
+<body>
+<div id="hdl-app" class="hdl-root"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ===== EIGENE BILDER ==========================================
+     Pfade relativ zu dieser HTML-Datei. Den Ordner "bilder" mit
+     horst.png (und optional hero.png) neben die Datei legen.
+     Leer lassen = gestrichelter Platzhalter.
+     Team-Bilder werden direkt im Schritt "1 · Teams" hochgeladen.
+  ================================================================ */
+  var CONFIG = {
+    logo: 'bilder/horst.png',   // Maskottchen im Kopf und beim Gewinner
+    banner: '',                 // z. B. 'bilder/hero.png' (breit, ca. 1600×300)
+    title: 'Die Höhle der Boote',
+    subtitle: 'Investiere in die besten Bootsideen der anderen Teams.'
+  };
+
+  var UNIT = 10000;          // ein Baustein = 10.000 €
+  var UNITS_PER_TEAM = 10;   // 10 × 10.000 € = 100.000 €
+  var KEY = 'hdl-boot-v2';
+  // Hintergrundfarbe, Schriftfarbe pro Team
+  var PALETTE = [['#1cb0f6', '#fff'], ['#58cc02', '#fff'], ['#ffc800', '#232830'], ['#ff4b4b', '#fff'], ['#ce82ff', '#232830'], ['#ff9600', '#232830']];
+
+  var state = load();
+  var view = 'setup';
+  var app = document.getElementById('hdl-app');
+
+  function newTeam(n) { return { name: 'Team ' + n, idea: '', pitch: '', img: '' }; }
+  function defaults() {
+    var teams = [];
+    for (var i = 1; i <= 6; i++) teams.push(newTeam(i));
+    return { teams: teams, votes: {} }; // votes["investor>target"] = Bausteine
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.teams && s.votes) return s;
+    } catch (e) {}
+    return defaults();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { alert('Speicher voll – bitte kleinere Bilder verwenden.'); }
+  }
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function eur(n) { return n.toLocaleString('de-DE') + ' €'; }
+  function pal(i) { return PALETTE[i % PALETTE.length]; }
+  function vote(i, t) { return state.votes[i + '>' + t] || 0; }
+  function spent(i) {
+    var s = 0;
+    for (var t = 0; t < state.teams.length; t++) s += vote(i, t);
+    return s;
+  }
+  function received(t) {
+    var s = 0;
+    for (var i = 0; i < state.teams.length; i++) s += vote(i, t);
+    return s;
+  }
+  function slot(src, cls, label, contain) {
+    return src
+      ? '<div class="hdl-img-slot hdl-img-slot-filled ' + cls + '"><img src="' + esc(src) + '" alt=""' + (contain ? ' class="hdl-contain"' : '') + '></div>'
+      : '<div class="hdl-img-slot ' + cls + '">' + esc(label) + '</div>';
+  }
+  // Teambild oder farbiger Buchstabe, falls noch kein Bild vorhanden
+  function avatar(i, cls) {
+    var t = state.teams[i];
+    if (t.img) return slot(t.img, 'hdl-thumb ' + (cls || ''), '');
+    return '<div class="hdl-avatar ' + (cls || '') + '" style="background:' + pal(i)[0] + ';color:' + pal(i)[1] + '">' +
+      esc((t.name.trim()[0] || '?').toUpperCase()) + '</div>';
+  }
+  function meter(left) {
+    var h = '<span class="hdl-meter" aria-hidden="true">';
+    for (var k = 0; k < UNITS_PER_TEAM; k++) h += '<i class="' + (k < left ? 'hdl-on' : '') + '"></i>';
+    return h + '</span>';
+  }
+
+  function render() {
+    var tabs = [['setup', '1 · Teams & Pitch'], ['vote', '2 · Investieren'], ['result', '3 · Ergebnis']];
+    var h = '<div class="hdl-wrap"><header class="hdl-header">' +
+      slot(CONFIG.banner, 'hdl-banner', 'Banner-Bild hier einfügen (CONFIG.banner)') +
+      '<div class="hdl-head-row">' + slot(CONFIG.logo, 'hdl-logo', 'Logo (CONFIG.logo)', true) +
+      '<div class="hdl-head-text"><h1 class="hdl-title">' + esc(CONFIG.title) + '</h1><p class="hdl-sub">' + esc(CONFIG.subtitle) + '</p>' +
+      '<div class="hdl-colorline" aria-hidden="true">' +
+      PALETTE.map(function (p) { return '<span class="hdl-dot" style="background:' + p[0] + '"></span>'; }).join('') + '</div></div>' +
+      '<div class="hdl-pill">Budget pro Team: ' + eur(UNITS_PER_TEAM * UNIT) + '</div></div></header>' +
+      '<nav class="hdl-tabs" role="tablist">';
+    tabs.forEach(function (t, k) {
+      h += '<button class="hdl-tab hdl-tab-' + (k + 1) + '" role="tab" data-hdl-view="' + t[0] + '" aria-selected="' + (view === t[0]) + '">' + t[1] + '</button>';
+    });
+    h += '</nav><main>' + (view === 'setup' ? setupView() : view === 'vote' ? voteView() : resultView()) + '</main></div>';
+    app.innerHTML = h;
+  }
+
+  function setupView() {
+    var h = '<section class="hdl-card"><h2 class="hdl-h2">Teams &amp; Bootsideen</h2>' +
+      '<p class="hdl-hint">Bild hochladen, Idee benennen und den Pitch beschreiben. Alles wird automatisch gespeichert.</p>';
+    state.teams.forEach(function (t, i) {
+      h += '<div class="hdl-team-edit" style="border-left-color:' + pal(i)[0] + '"><div>' +
+        '<label class="hdl-photo">' + slot(t.img, 'hdl-photo', '📷 Teambild hochladen') +
+        '<input type="file" accept="image/*" data-hdl-file="' + i + '" aria-label="Bild für Team ' + (i + 1) + ' hochladen"></label>' +
+        (t.img ? '<button class="hdl-photo-clear" data-hdl-clearimg="' + i + '">Bild entfernen</button>' : '') +
+        '</div><div class="hdl-fields">' +
+        '<div class="hdl-team-head"><span class="hdl-team-no" style="background:' + pal(i)[0] + ';color:' + pal(i)[1] + '">Team ' + (i + 1) + '</span>' +
+        '<button class="hdl-btn hdl-btn-red" data-hdl-remove="' + i + '">Entfernen</button></div>' +
+        '<div class="hdl-fields-top"><div><label class="hdl-label" for="hdl-n' + i + '">Teamname</label>' +
+        '<input id="hdl-n' + i + '" class="hdl-input" data-hdl-name="' + i + '" value="' + esc(t.name) + '" placeholder="z. B. Die Wellenreiter"></div>' +
+        '<div><label class="hdl-label" for="hdl-i' + i + '">Bootsidee (Kurztitel)</label>' +
+        '<input id="hdl-i' + i + '" class="hdl-input" data-hdl-idea="' + i + '" value="' + esc(t.idea) + '" placeholder="z. B. Solarkatamaran"></div></div>' +
+        '<div><label class="hdl-label" for="hdl-p' + i + '">Pitch – Was macht das Boot besonders? Warum sollen alle investieren?</label>' +
+        '<textarea id="hdl-p' + i + '" class="hdl-textarea" data-hdl-pitch="' + i + '" placeholder="Material, Antrieb, Zielgruppe, Besonderheit …">' + esc(t.pitch) + '</textarea></div>' +
+        '</div></div>';
+    });
+    h += '<div class="hdl-row"><button class="hdl-btn" data-hdl-add="1">＋ Team hinzufügen</button>' +
+      '<button class="hdl-btn hdl-btn-green" data-hdl-view="vote">Weiter zum Investieren →</button>' +
+      '<button class="hdl-btn hdl-btn-red" data-hdl-reset="1">Alles zurücksetzen</button></div></section>';
+    return h;
+  }
+
+  function voteView() {
+    var n = state.teams.length;
+    if (n < 2) return '<div class="hdl-msg">Bitte zuerst mindestens 2 Teams anlegen.</div>';
+    var h = '<section class="hdl-card"><h2 class="hdl-h2">Investieren</h2>' +
+      '<p class="hdl-hint">Jede Spalte ist ein Investor-Team. Mit ＋ / − verteilt ihr Bausteine à ' + eur(UNIT) +
+      ' (insgesamt ' + UNITS_PER_TEAM + ' pro Team, nicht ins eigene Boot). Alles auf eine Idee oder aufteilen – beides ist erlaubt.</p>' +
+      '<div class="hdl-scroll"><table class="hdl-table"><thead><tr><th class="hdl-th hdl-th-left">Team, Idee &amp; Pitch</th>';
+    for (var i = 0; i < n; i++) {
+      var left = UNITS_PER_TEAM - spent(i);
+      h += '<th class="hdl-th ' + (pal(i)[1] !== '#fff' ? 'hdl-th-dark' : '') + '" style="background:' + pal(i)[0] + ';color:' + pal(i)[1] + '">' + esc(state.teams[i].name) +
+        '<span class="hdl-budget">' + (left === 0 ? '✓ alles vergeben' : 'noch ' + eur(left * UNIT)) + '</span>' + meter(left) + '</th>';
+    }
+    h += '<th class="hdl-th hdl-th-sum">Summe</th></tr></thead><tbody>';
+    for (var t = 0; t < n; t++) {
+      var tm = state.teams[t];
+      h += '<tr><td class="hdl-td hdl-td-left" style="box-shadow: inset 10px 0 0 ' + pal(t)[0] + '"><div class="hdl-team-cell" style="padding-left:6px">' + avatar(t) +
+        '<div><div class="hdl-td-team">' + esc(tm.name) + '</div>' +
+        '<div class="hdl-td-idea">' + esc(tm.idea || '– noch keine Idee –') + '</div>' +
+        (tm.pitch ? '<div class="hdl-td-pitch">' + esc(tm.pitch) + '</div>' : '') + '</div></div></td>';
+      for (var j = 0; j < n; j++) {
+        if (j === t) { h += '<td class="hdl-td hdl-td-own">eigenes Boot</td>'; continue; }
+        var v = vote(j, t), left2 = UNITS_PER_TEAM - spent(j);
+        var who = esc(state.teams[j].name) + ' für ' + esc(tm.name);
+        h += '<td class="hdl-td"><div class="hdl-stepper">' +
+          '<button class="hdl-step hdl-step-minus" data-hdl-step="-1" data-hdl-from="' + j + '" data-hdl-to="' + t + '"' + (v <= 0 ? ' disabled' : '') + ' aria-label="10.000 € weniger: ' + who + '">−</button>' +
+          '<span class="hdl-val' + (v > 0 ? ' hdl-val-on' : '') + '" title="' + eur(v * UNIT) + '">' + (v * 10) + 'k</span>' +
+          '<button class="hdl-step" data-hdl-step="1" data-hdl-from="' + j + '" data-hdl-to="' + t + '"' + (left2 <= 0 ? ' disabled' : '') + ' aria-label="10.000 € mehr: ' + who + '">+</button></div></td>';
+      }
+      h += '<td class="hdl-td hdl-td-sum">' + eur(received(t) * UNIT) + '</td></tr>';
+    }
+    h += '</tbody></table></div><div class="hdl-row">' +
+      '<button class="hdl-btn hdl-btn-green" data-hdl-view="result">Gewinner ermitteln 🏆</button></div></section>';
+    return h;
+  }
+
+  function resultView() {
+    var n = state.teams.length;
+    if (n < 2) return '<div class="hdl-msg">Bitte zuerst Teams anlegen.</div>';
+    var rows = state.teams.map(function (t, i) { return { i: i, t: t, sum: received(i) * UNIT }; });
+    rows.sort(function (a, b) { return b.sum - a.sum; });
+    var max = rows[0].sum, total = rows.reduce(function (s, r) { return s + r.sum; }, 0);
+    var h = '', open = [];
+    for (var i = 0; i < n; i++) if (spent(i) < UNITS_PER_TEAM) open.push(state.teams[i].name);
+    if (open.length) h += '<div class="hdl-msg">Noch nicht alles investiert: ' + open.map(esc).join(', ') + '</div>';
+    if (total === 0) return h + '<div class="hdl-msg">Noch keine Investitionen vergeben.</div>';
+    var winners = rows.filter(function (r) { return r.sum === max; });
+    var w = winners[0];
+    var wImg = winners.length === 1 && w.t.img ? w.t.img : CONFIG.logo;
+    h += '<section class="hdl-winner">' + slot(wImg, 'hdl-winner-img', 'Siegerbild', !(winners.length === 1 && w.t.img)) +
+      '<div><span class="hdl-winner-tag">🏆 ' + (winners.length > 1 ? 'Gleichstand' : 'Gewinner') + '</span>' +
+      '<div class="hdl-winner-name">' + winners.map(function (x) { return esc(x.t.name); }).join(' &amp; ') + '</div>' +
+      (winners.length === 1
+        ? '<div class="hdl-winner-idea">' + esc(w.t.idea) + '</div>' + (w.t.pitch ? '<p class="hdl-winner-pitch">' + esc(w.t.pitch) + '</p>' : '')
+        : '') +
+      '<div class="hdl-winner-sum">' + eur(max) + ' investiert</div></div></section>' +
+      '<section class="hdl-card"><h2 class="hdl-h2">Rangliste</h2>';
+    var pos = 0, prev = null;
+    rows.forEach(function (r, k) {
+      if (r.sum !== prev) pos = k + 1;
+      prev = r.sum;
+      var medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos + '.';
+      h += '<div class="hdl-rank"><div class="hdl-rank-pos">' + medal + '</div>' + avatar(r.i, 'hdl-avatar-sm') +
+        '<div class="hdl-rank-name">' + esc(r.t.name) + '<small>' + esc(r.t.idea) + '</small></div>' +
+        '<div class="hdl-bar-wrap"><div class="hdl-bar" style="width:' + (max ? r.sum / max * 100 : 0) + '%;background:' + pal(r.i)[0] + '"></div></div>' +
+        '<div class="hdl-rank-sum">' + eur(r.sum) + '</div></div>';
+    });
+    return h + '</section>';
+  }
+
+  function resizeImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 400 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  app.addEventListener('click', function (e) {
+    var el = e.target.closest('button');
+    if (!el) return;
+    var d = el.dataset;
+    if (d.hdlView) { view = d.hdlView; render(); window.scrollTo(0, 0); }
+    else if (d.hdlAdd) {
+      state.teams.push(newTeam(state.teams.length + 1)); save(); render();
+    } else if (d.hdlClearimg !== undefined) {
+      state.teams[+d.hdlClearimg].img = ''; save(); render();
+    } else if (d.hdlRemove !== undefined) {
+      var r = +d.hdlRemove;
+      if (!confirm('„' + state.teams[r].name + '" wirklich entfernen? Deren Stimmen gehen verloren.')) return;
+      state.teams.splice(r, 1);
+      var nv = {};
+      Object.keys(state.votes).forEach(function (k) {
+        var p = k.split('>').map(Number);
+        if (p[0] === r || p[1] === r) return;
+        nv[(p[0] > r ? p[0] - 1 : p[0]) + '>' + (p[1] > r ? p[1] - 1 : p[1])] = state.votes[k];
+      });
+      state.votes = nv; save(); render();
+    } else if (d.hdlReset) {
+      if (confirm('Wirklich alles löschen (Teams und Investitionen)?')) { state = defaults(); save(); render(); }
+    } else if (d.hdlStep) {
+      var from = +d.hdlFrom, to = +d.hdlTo, delta = +d.hdlStep;
+      var nvv = vote(from, to) + delta;
+      if (nvv < 0 || (delta > 0 && spent(from) >= UNITS_PER_TEAM)) return;
+      state.votes[from + '>' + to] = nvv; save();
+      var sc = document.querySelector('.hdl-scroll'), st = sc ? sc.scrollTop : 0, sl = sc ? sc.scrollLeft : 0;
+      render();
+      sc = document.querySelector('.hdl-scroll');
+      if (sc) { sc.scrollTop = st; sc.scrollLeft = sl; }
+    }
+  });
+
+  // Ohne Neu-Rendern, damit der Fokus beim Tippen bleibt
+  app.addEventListener('input', function (e) {
+    var d = e.target.dataset;
+    if (d.hdlName !== undefined) state.teams[+d.hdlName].name = e.target.value;
+    else if (d.hdlIdea !== undefined) state.teams[+d.hdlIdea].idea = e.target.value;
+    else if (d.hdlPitch !== undefined) state.teams[+d.hdlPitch].pitch = e.target.value;
+    else return;
+    save();
+  });
+
+  app.addEventListener('change', function (e) {
+    var d = e.target.dataset;
+    if (d.hdlFile === undefined || !e.target.files[0]) return;
+    var i = +d.hdlFile;
+    resizeImage(e.target.files[0], function (url) { state.teams[i].img = url; save(); render(); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
