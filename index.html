@@ -268,7 +268,7 @@ body { margin: 0; }
       ['Zusammenarbeit', ['sehr konstruktiv, alle beteiligt', 'gut kooperiert', 'überwiegend gut', 'teilweise Konflikte', 'mangelhaft']],
       ['Einhaltung des Kanban-Plans', ['vollständig & eigenständig', 'gut eingehalten', 'teilweise eingehalten', 'unsystematisch', 'nicht genutzt']]] }
   ];
-  var NOTES = ['Note 1 = 5 Punkte', 'Note 2 = 4 Punkte', 'Note 3 = 3 Punkte', 'Note 4 = 2 Punkte', 'Note 5/6 = 1 Punkt'];
+  var NOTES = ['5 Punkte', '4 Punkte', '3 Punkte', '2 Punkte', '1 Punkt'];
   var evTeam = 0;
   var app = document.getElementById('hdl-app');
 
@@ -462,7 +462,7 @@ body { margin: 0; }
     if (evTeam >= state.teams.length) evTeam = 0;
     var t = evTeam, tm = state.teams[t];
     var h = '<section class="hdl-card"><h2 class="hdl-h2">Bewertung</h2>' +
-      '<p class="hdl-hint">Team wählen und pro Kriterium die passende Stufe anklicken (Note 1 = 5 Punkte … Note 5/6 = 1 Punkt). Nochmal klicken nimmt die Auswahl zurück.</p><div class="hdl-chips">';
+      '<p class="hdl-hint">Team wählen und pro Kriterium die passende Punktzahl anklicken. Nochmal klicken nimmt die Auswahl zurück.</p><div class="hdl-chips">';
     state.teams.forEach(function (x, i) {
       h += '<button class="hdl-chip" data-hdl-evteam="' + i + '" aria-pressed="' + (i === t) + '" style="--hdl-tc:' + pal(i)[0] + ';--hdl-tl:' + LIGHT[i % LIGHT.length] + '">' +
         esc(x.name) + ' <span>' + gradedCount(i) + '/' + CRIT_TOTAL + '</span></button>';
