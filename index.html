@@ -490,6 +490,22 @@ body { margin: 0; }
   render();
   // Erster Besuch in diesem Browser: Teams aus teams.json übernehmen
   if (!saved) loadTeamsFile(false);
+  else {
+    // Bereits besuchter Browser: leere Felder und fehlende Bilder aus teams.json ergänzen
+    fetch(CONFIG.teamsFile, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.teams) return;
+      var changed = false;
+      j.teams.forEach(function (ft, i) {
+        var t = state.teams[i];
+        if (!t) return;
+        var img = ft.img ? (/^(data:|https?:|bilder\/|\/)/.test(ft.img) ? ft.img : CONFIG.imageDir + ft.img) : '';
+        if (!t.img && img) { t.img = img; changed = true; }
+        if (!t.idea && ft.idea) { t.idea = ft.idea; changed = true; }
+        if (!t.pitch && ft.pitch) { t.pitch = ft.pitch; changed = true; }
+      });
+      if (changed) { save(); render(); }
+    }).catch(function () {});
+  }
 })();
 </script>
 </body>
