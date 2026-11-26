@@ -95,14 +95,15 @@ body { margin: 0; }
 .hdl-avatar img.hdl-icon { width: 78%; height: 78%; object-fit: contain; }
 .hdl-avatar-sm { width: 52px; height: 52px; }
 .hdl-avatar-lg { width: 220px; height: 220px; border-radius: 26px; }
-.hdl-team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
-.hdl-team-edit { display: flex; flex-direction: column; background: #fff; border: 3px solid var(--hdl-ink); border-radius: 26px; box-shadow: 4px 4px 0 var(--hdl-tc); overflow: hidden; }
-.hdl-team-photo { position: relative; aspect-ratio: 4 / 3; border-bottom: 3px solid var(--hdl-ink); display: flex; align-items: center; justify-content: center; }
+.hdl-team-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+.hdl-team-edit { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; background: var(--hdl-tl); border: 3px solid var(--hdl-ink); border-radius: 26px; box-shadow: 4px 4px 0 var(--hdl-tc); overflow: hidden; }
+.hdl-team-photo { position: relative; min-height: 300px; border-right: 3px solid var(--hdl-ink); display: flex; align-items: center; justify-content: center; }
 .hdl-team-photo img { width: 100%; height: 100%; object-fit: cover; }
 .hdl-team-photo img.hdl-team-icon { width: 40%; height: auto; object-fit: contain; }
 .hdl-team-no { position: absolute; left: 14px; top: 14px; font-weight: 700; padding: 4px 16px; border: 3px solid var(--hdl-ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--hdl-ink); }
-.hdl-fields { display: grid; gap: 12px; padding: 16px; min-width: 0; }
-.hdl-textarea { min-height: 110px; }
+.hdl-fields { display: grid; gap: 12px; padding: 20px; align-content: center; min-width: 0; }
+.hdl-textarea { min-height: 120px; }
+.hdl-team-edit .hdl-input, .hdl-team-edit .hdl-textarea { background: #fff; }
 
 /* Abstimmungstabelle */
 .hdl-scroll { overflow: auto; border: 3px solid var(--hdl-ink); border-radius: 22px; max-height: 78vh; background: #fff; }
@@ -165,7 +166,8 @@ body { margin: 0; }
   .hdl-bubble, .hdl-b-duck, .hdl-b-fish, .hdl-b-seahorse { display: none; }
   .hdl-b-boat { left: 58%; width: 80px; }
   .hdl-colorline { margin-left: 0; }
-  .hdl-team-grid { grid-template-columns: 1fr; }
+  .hdl-team-edit { grid-template-columns: 1fr; }
+  .hdl-team-photo { border-right: 0; border-bottom: 3px solid var(--hdl-ink); min-height: 0; aspect-ratio: 4 / 3; }
   .hdl-winner { grid-template-columns: 1fr; }
   .hdl-rank { grid-template-columns: 30px 46px 1fr 90px; }
   .hdl-rank .hdl-bar-wrap { grid-column: 1 / -1; }
@@ -313,8 +315,8 @@ body { margin: 0; }
       '';
     h += '<div class="hdl-team-grid">';
     state.teams.forEach(function (t, i) {
-      h += '<article class="hdl-team-edit" style="--hdl-tc:' + pal(i)[0] + '">' +
-        '<div class="hdl-team-photo" style="background:' + LIGHT[i % LIGHT.length] + '">' +
+      h += '<article class="hdl-team-edit" style="--hdl-tc:' + pal(i)[0] + ';--hdl-tl:' + LIGHT[i % LIGHT.length] + '">' +
+        '<div class="hdl-team-photo">' +
         (t.img ? '<img src="' + esc(t.img) + '" alt="Foto von ' + esc(t.name) + '">' : icon(pal(i)[2], 'hdl-team-icon')) +
         '<span class="hdl-team-no" style="background:' + pal(i)[0] + ';color:' + pal(i)[1] + '">Team ' + (i + 1) + '</span></div>' +
         '<div class="hdl-fields">' +
@@ -327,11 +329,7 @@ body { margin: 0; }
         '</div></article>';
     });
     h += '</div>';
-    h += '<div class="hdl-row" style="margin-top:22px"><button class="hdl-btn" data-hdl-add="1">＋ Team hinzufügen</button>' +
-      '<button class="hdl-btn hdl-btn-blue" data-hdl-export="1">teams.json speichern ↓</button>' +
-      '<button class="hdl-btn hdl-btn-blue" data-hdl-loadfile="1">teams.json laden ↑</button>' +
-      '<button class="hdl-btn hdl-btn-green" data-hdl-view="vote">Weiter zum Investieren →</button>' +
-      '<button class="hdl-btn hdl-btn-red" data-hdl-reset="1">Alles zurücksetzen</button></div></section>';
+    h += '<div class="hdl-row" style="margin-top:22px"><button class="hdl-btn hdl-btn-green" data-hdl-view="vote">Weiter zum Investieren →</button></div></section>';
     return h;
   }
 
